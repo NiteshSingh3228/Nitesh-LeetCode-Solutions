@@ -1,5 +1,4 @@
 from collections import Counter
-from datetime import datetime, timezone
 from pathlib import Path
 import re
 
@@ -47,14 +46,16 @@ def get_difficulty(readme, folder):
 
 
 def get_title(folder_name, readme):
-    # Prefer the actual title in a problem README; fall back to the folder name.
-    match = re.search(r"<h2[^>]*>\s*(?:<a[^>]*>)?\s*(.*?)\s*(?:</a>)?\s*</h2>", readme, re.I | re.S)
+    match = re.search(
+        r"<h2[^>]*>\s*(?:<a[^>]*>)?\s*(.*?)\s*(?:</a>)?\s*</h2>",
+        readme, re.IGNORECASE | re.DOTALL,
+    )
     if match:
-        title = re.sub(r"<[^>]+>", "", match.group(1))
-        title = re.sub(r"^\s*\d+\.\s*", "", title).strip()
-        if title:
-            return title
-    match = re.search(r"^#\s+(.+)$", readme, re.M)
+        value = re.sub(r"<[^>]+>", "", match.group(1))
+        value = re.sub(r"^\s*\d+\.\s*", "", value).strip()
+        if value:
+            return value
+    match = re.search(r"^#\s+(.+)$", readme, re.MULTILINE)
     if match:
         return match.group(1).strip()
     fallback = re.sub(r"^\d+[-_]*", "", folder_name)
@@ -129,10 +130,5 @@ for platform in sorted({item["platform"] for item in problems}):
         )
     lines.append("")
 
-lines += [
-    "---", "",
-    f"*Last updated automatically on "
-    f"{datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}.*", "",
-]
 (ROOT / "README.md").write_text("\n".join(lines), encoding="utf-8")
 print(f"Indexed {len(problems)} problems across {len(platform_counts)} platforms.")
