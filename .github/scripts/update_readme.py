@@ -36,9 +36,8 @@ def get_title(folder_name, readme):
 
 def solution_files(folder):
     return sorted(
-        p for p in folder.rglob("*")
+        p for p in folder.iterdir()
         if p.is_file() and p.suffix.lower() in CODE_EXTENSIONS
-        and ".git" not in p.parts and ".github" not in p.parts
     )
 
 problems = []
