@@ -12,7 +12,7 @@ def read(p):
     except (OSError,UnicodeError): return ""
 def files(d): return sorted(p for p in d.iterdir() if p.is_file() and p.suffix.lower() in EXT)
 def difficulty(readme, folder):
-    m=re.search(r"\\bDifficulty\\s*[:|]\\s*(Easy|Medium|Hard)\\b|<h3[^>]*>\\s*(Easy|Medium|Hard)\\s*</h3>",readme,re.I)
+    m=re.search(r"\bDifficulty\\s*[:|]\\s*(Easy|Medium|Hard)\\b|<h3[^>]*>\\s*(Easy|Medium|Hard)\\s*</h3>",readme,re.I)
     if m: return next(x for x in m.groups() if x).title()
     for part in reversed(folder.parts[:-1]):
         if part.lower() in DIFF: return DIFF[part.lower()]
