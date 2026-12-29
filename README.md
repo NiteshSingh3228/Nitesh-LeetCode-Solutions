@@ -1,53 +1,43 @@
-<div align="center">
+# Nitesh's Coding Solutions
 
-<img src="https://images.weserv.nl/?url=github.com/PushMyCode-HQ.png&w=140&h=140&mask=corners&mrad=28" width="70" height="70" alt="PushMyCode Logo" />
+A structured archive of coding problems solved across LeetCode and GeeksforGeeks.
 
-# Coding Solutions
+> Problem statements, examples, explanations (where available), and source code are kept inside each problem's folder. This index is generated automatically by GitHub Actions.
 
-![Total Solved](https://img.shields.io/badge/Total_Solved-1-blue?style=for-the-badge)
-![Streak](https://img.shields.io/badge/Streak-1_days-orange?style=for-the-badge)
-![Last Synced](https://img.shields.io/badge/Last_Synced-2026--12--29-green?style=for-the-badge)
+## Overview
 
-> 🚀 Auto-synced by [**PushMyCode**](https://github.com/PushMyCode-HQ) — solve it, forget it, it's on GitHub.
+- **Total problems:** 17
+- **LeetCode:** 16
+- **GeeksforGeeks:** 1
+- **Easy:** 11 · **Medium:** 6 · **Hard:** 0 · **Unspecified:** 0
 
-</div>
+## Languages
 
----
+- **C++:** 1 file(s)
+- **Java:** 16 file(s)
 
-## 📊 Stats
+## Problem Index
 
-| Difficulty | Solved |
-|:---:|:---:|
-| 🟢 Easy | **1** |
-| 🟡 Medium | **0** |
-| 🔴 Hard | **0** |
-| **Total** | **1** |
-
-## 🛠️ Languages
-
-| Language | Solutions |
-|:---:|:---:|
-| Java | **1** |
-
-## 📂 Repository Structure
-
-```
-📦 coding-solutions/
-├── leetcode/
-│   ├── easy/
-│   ├── medium/
-│   └── hard/
-├── hackerrank/
-├── codechef/
-├── codeforces/
-├── codingninjas/
-└── gfg/
-```
+| Platform | Problem | Difficulty | Language(s) |
+|---|---|---:|---|
+| GeeksforGeeks | [Reverse Coding2452](gfg/easy/reverse-coding2452/README.md) | Easy | Java |
+| LeetCode | [Design Circular Queue](860-design-circular-queue/README.md) | Medium | Java |
+| LeetCode | [Group Anagrams](49-group-anagrams/README.md) | Medium | Java |
+| LeetCode | [Isomorphic Strings](205-isomorphic-strings/README.md) | Easy | Java |
+| LeetCode | [Longest Consecutive Sequence](128-longest-consecutive-sequence/README.md) | Medium | Java |
+| LeetCode | [Merge Sorted Array](88-merge-sorted-array/README.md) | Easy | Java |
+| LeetCode | [Next Greater Element I](496-next-greater-element-i/README.md) | Easy | Java |
+| LeetCode | [Next Greater Element Ii](503-next-greater-element-ii/README.md) | Medium | Java |
+| LeetCode | [Number Of Recent Calls](969-number-of-recent-calls/README.md) | Easy | Java |
+| LeetCode | [Remove Duplicates From Sorted Array](0026-remove-duplicates-from-sorted-array/README.md) | Easy | Java |
+| LeetCode | [Repeated String Match](686-repeated-string-match/README.md) | Medium | Java |
+| LeetCode | [Reverse String](0344-reverse-string/README.md) | Easy | Java |
+| LeetCode | [Search Insert Position](0035-search-insert-position/README.md) | Easy | Java |
+| LeetCode | [Stone Game](0877-stone-game/README.md) | Medium | C++ |
+| LeetCode | [Two Sum](1-two-sum/README.md) | Easy | Java |
+| LeetCode | [Valid Anagram](242-valid-anagram/README.md) | Easy | Java |
+| LeetCode | [Valid Parentheses](20-valid-parentheses/README.md) | Easy | Java |
 
 ---
 
-<div align="center">
-
-*Last updated: 2026-12-29* · Powered by [**PushMyCode**](https://github.com/PushMyCode-HQ)
-
-</div>
+*Last updated automatically on 2026-12-29 12:07 UTC.*
