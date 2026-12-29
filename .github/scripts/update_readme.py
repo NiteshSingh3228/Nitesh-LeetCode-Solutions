@@ -1,15 +1,21 @@
+from collections import Counter
 from pathlib import Path
 import re
-from collections import Counter
 
-ROOT = Path(".")
-CODE_EXTENSIONS = {
+ROOT = Path(__file__).resolve().parents[2]
+EXT = {
     ".py": "Python", ".java": "Java", ".cpp": "C++", ".cc": "C++",
-    ".c": "C", ".js": "JavaScript", ".ts": "TypeScript",
-    ".go": "Go", ".rs": "Rust", ".cs": "C#", ".kt": "Kotlin",
-    ".swift": "Swift"
+    ".c": "C", ".js": "JavaScript", ".ts": "TypeScript", ".go": "Go",
+    ".rs": "Rust", ".cs": "C#", ".kt": "Kotlin", ".swift": "Swift",
 }
-DIFFICULTIES = ("Easy", "Medium", "Hard")
+PLATFORMS = {
+    "leetcode": "LeetCode", "gfg": "GeeksforGeeks",
+    "hackerrank": "HackerRank", "codechef": "CodeChef",
+    "codeforces": "Codeforces", "codingninjas": "Coding Ninjas",
+    "atcoder": "AtCoder",
+}
+DIFFICULTIES = {"easy": "Easy", "medium": "Medium", "hard": "Hard"}
+
 
 def read_text(path):
     try:
@@ -17,104 +23,99 @@ def read_text(path):
     except (OSError, UnicodeError):
         return ""
 
-def get_difficulty(readme, fallback=None):
-    patterns = [
-        r"Difficulty[^>]*>\s*(Easy|Medium|Hard)\b",
-        r"<h3[^>]*>\s*(Easy|Medium|Hard)\s*</h3>",
-        r"\bDifficulty\s*:\s*(Easy|Medium|Hard)\b",
-    ]
-    for pattern in patterns:
-        match = re.search(pattern, readme, re.IGNORECASE)
-        if match:
-            return match.group(1).title()
-    return fallback or "Unspecified"
 
-def get_title(folder_name, readme):
-    # Use the stable directory name rather than possibly inconsistent copied headings.
-    title = re.sub(r"^\d+[-_]*", "", folder_name)
-    return re.sub(r"[-_]+", " ", title).strip().title() or folder_name
-
-def solution_files(folder):
+def source_files(folder):
     return sorted(
-        p for p in folder.iterdir()
-        if p.is_file() and p.suffix.lower() in CODE_EXTENSIONS
+        path for path in folder.iterdir()
+        if path.is_file() and path.suffix.lower() in EXT
     )
+
+
+def get_difficulty(readme, folder):
+    match = re.search(
+        r"\bDifficulty\s*[:|]\s*(Easy|Medium|Hard)\b"
+        r"|<h3[^>]*>\s*(Easy|Medium|Hard)\s*</h3>",
+        readme, re.IGNORECASE,
+    )
+    if match:
+        return next(value for value in match.groups() if value).title()
+    for part in reversed(folder.parts[:-1]):
+        if part.lower() in DIFFICULTIES:
+            return DIFFICULTIES[part.lower()]
+    return "Unspecified"
+
+
+def get_title(folder_name):
+    name = re.sub(r"^\d+[-_]*", "", folder_name)
+    return re.sub(r"[-_]+", " ", name).strip().title() or folder_name
+
 
 problems = []
-for folder in sorted(p for p in ROOT.iterdir() if p.is_dir() and not p.name.startswith(".")):
-    if folder.name == "gfg":
-        for problem_dir in sorted(p for p in folder.rglob("*") if p.is_dir()):
-            files = solution_files(problem_dir)
-            if not files:
-                continue
-            readme = read_text(problem_dir / "README.md")
-            relative = problem_dir.relative_to(ROOT).as_posix()
-            level = problem_dir.relative_to(folder).parts[0].title()
-            difficulty = get_difficulty(readme, level if level in DIFFICULTIES else None)
-            problems.append({
-                "platform": "GeeksforGeeks", "folder": relative,
-                "title": get_title(problem_dir.name, readme),
-                "difficulty": difficulty, "files": files
-            })
-    else:
-        files = solution_files(folder)
+for platform_root in sorted(
+    path for path in ROOT.iterdir()
+    if path.is_dir() and path.name.lower() in PLATFORMS
+):
+    for folder in sorted(path for path in platform_root.rglob("*") if path.is_dir()):
+        files = source_files(folder)
         if not files:
             continue
-        readme = read_text(folder / "README.md")
         problems.append({
-            "platform": "LeetCode", "folder": folder.name,
-            "title": get_title(folder.name, readme),
-            "difficulty": get_difficulty(readme),
-            "files": files
+            "platform": PLATFORMS[platform_root.name.lower()],
+            "folder": folder.relative_to(ROOT).as_posix(),
+            "title": get_title(folder.name),
+            "difficulty": get_difficulty(read_text(folder / "README.md"), folder),
+            "files": files,
         })
 
-counts = Counter(p["difficulty"] for p in problems)
-platform_counts = Counter(p["platform"] for p in problems)
+problems.sort(key=lambda item: (
+    item["platform"].lower(), item["difficulty"].lower(), item["title"].lower()
+))
+platform_counts = Counter(item["platform"] for item in problems)
+difficulty_counts = Counter(item["difficulty"] for item in problems)
 language_counts = Counter(
-    CODE_EXTENSIONS[f.suffix.lower()] for p in problems for f in p["files"]
+    EXT[path.suffix.lower()] for item in problems for path in item["files"]
 )
-total = len(problems)
 
 lines = [
-    "# Nitesh's Coding Solutions",
-    "",
-    "A structured archive of coding problems solved across LeetCode and GeeksforGeeks.",
-    "",
-    "> Problem statements, examples, explanations (where available), and source code are kept inside each problem's folder. This index is generated automatically by GitHub Actions.",
-    "",
-    "## Overview",
-    "",
-    f"- **Total problems:** {total}",
-    f"- **LeetCode:** {platform_counts['LeetCode']}",
-    f"- **GeeksforGeeks:** {platform_counts['GeeksforGeeks']}",
-    f"- **Easy:** {counts['Easy']} · **Medium:** {counts['Medium']} · **Hard:** {counts['Hard']} · **Unspecified:** {counts['Unspecified']}",
-    "",
-    "## Languages",
-    "",
+    "# Nitesh's Coding Solutions", "",
+    "A multi-platform archive of coding problems and solutions.", "",
+    "## Overview", "",
+    f"- **Total problems:** {len(problems)}",
 ]
-if language_counts:
-    lines += [f"- **{name}:** {count} file(s)" for name, count in sorted(language_counts.items())]
-else:
-    lines.append("- No source files detected yet.")
+for platform in (
+    "LeetCode", "GeeksforGeeks", "HackerRank", "CodeChef",
+    "Codeforces", "Coding Ninjas", "AtCoder",
+):
+    lines.append(f"- **{platform}:** {platform_counts[platform]}")
 lines += [
     "",
-    "## Problem Index",
-    "",
-    "| Platform | Problem | Difficulty | Language(s) |",
-    "|---|---|---:|---|",
+    f"- **Easy:** {difficulty_counts['Easy']} · "
+    f"**Medium:** {difficulty_counts['Medium']} · "
+    f"**Hard:** {difficulty_counts['Hard']} · "
+    f"**Unspecified:** {difficulty_counts['Unspecified']}",
+    "", "## Languages", "",
 ]
-for p in sorted(problems, key=lambda x: (x["platform"], x["title"].lower())):
-    langs = ", ".join(sorted({CODE_EXTENSIONS[f.suffix.lower()] for f in p["files"]}))
-    readme_link = f"{p['folder']}/README.md"
-    lines.append(
-        f"| {p['platform']} | [{p['title']}]({readme_link}) | {p['difficulty']} | {langs} |"
-    )
 lines += [
-    "",
-    "---",
-    "",
-    f"*Last updated automatically on {__import__('datetime').datetime.now(__import__('datetime').timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}.*",
-    ""
-]
+    f"- **{language}:** {count} file(s)"
+    for language, count in sorted(language_counts.items())
+] or ["- No source files detected yet."]
+
+lines += ["", "## Solutions by Platform", ""]
+for platform in sorted({item["platform"] for item in problems}):
+    lines += [
+        f"### {platform}", "",
+        "| Problem | Difficulty | Language(s) |",
+        "|---|---|---|",
+    ]
+    for item in (entry for entry in problems if entry["platform"] == platform):
+        languages = ", ".join(sorted({
+            EXT[path.suffix.lower()] for path in item["files"]
+        }))
+        lines.append(
+            f"| [{item['title']}]({item['folder']}/README.md) "
+            f"| {item['difficulty']} | {languages} |"
+        )
+    lines.append("")
+
 (ROOT / "README.md").write_text("\n".join(lines), encoding="utf-8")
-print(f"Indexed {total} problems; Easy={counts['Easy']}, Medium={counts['Medium']}, Hard={counts['Hard']}, Unspecified={counts['Unspecified']}.")
+print(f"Indexed {len(problems)} problems across {len(platform_counts)} platforms.")
