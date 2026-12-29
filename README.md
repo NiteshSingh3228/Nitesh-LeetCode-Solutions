@@ -1,22 +1,53 @@
-A collection of LeetCode questions to ace the coding interview! - Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)
-<!---LeetCode Topics Start-->
-# LeetCode Topics
-## Array
-|  |
-| ------- |
-| [0026-remove-duplicates-from-sorted-array](https://github.com/NiteshSingh3228/Nitesh-LeetCode-Solutions/tree/master/0026-remove-duplicates-from-sorted-array) |
-| [0035-search-insert-position](https://github.com/NiteshSingh3228/Nitesh-LeetCode-Solutions/tree/master/0035-search-insert-position) |
-## Binary Search
-|  |
-| ------- |
-| [0035-search-insert-position](https://github.com/NiteshSingh3228/Nitesh-LeetCode-Solutions/tree/master/0035-search-insert-position) |
-## Two Pointers
-|  |
-| ------- |
-| [0026-remove-duplicates-from-sorted-array](https://github.com/NiteshSingh3228/Nitesh-LeetCode-Solutions/tree/master/0026-remove-duplicates-from-sorted-array) |
-| [0344-reverse-string](https://github.com/NiteshSingh3228/Nitesh-LeetCode-Solutions/tree/master/0344-reverse-string) |
-## String
-|  |
-| ------- |
-| [0344-reverse-string](https://github.com/NiteshSingh3228/Nitesh-LeetCode-Solutions/tree/master/0344-reverse-string) |
-<!---LeetCode Topics End-->
+<div align="center">
+
+<img src="https://images.weserv.nl/?url=github.com/PushMyCode-HQ.png&w=140&h=140&mask=corners&mrad=28" width="70" height="70" alt="PushMyCode Logo" />
+
+# Coding Solutions
+
+![Total Solved](https://img.shields.io/badge/Total_Solved-1-blue?style=for-the-badge)
+![Streak](https://img.shields.io/badge/Streak-1_days-orange?style=for-the-badge)
+![Last Synced](https://img.shields.io/badge/Last_Synced-2026--12--29-green?style=for-the-badge)
+
+> 🚀 Auto-synced by [**PushMyCode**](https://github.com/PushMyCode-HQ) — solve it, forget it, it's on GitHub.
+
+</div>
+
+---
+
+## 📊 Stats
+
+| Difficulty | Solved |
+|:---:|:---:|
+| 🟢 Easy | **1** |
+| 🟡 Medium | **0** |
+| 🔴 Hard | **0** |
+| **Total** | **1** |
+
+## 🛠️ Languages
+
+| Language | Solutions |
+|:---:|:---:|
+| Java | **1** |
+
+## 📂 Repository Structure
+
+```
+📦 coding-solutions/
+├── leetcode/
+│   ├── easy/
+│   ├── medium/
+│   └── hard/
+├── hackerrank/
+├── codechef/
+├── codeforces/
+├── codingninjas/
+└── gfg/
+```
+
+---
+
+<div align="center">
+
+*Last updated: 2026-12-29* · Powered by [**PushMyCode**](https://github.com/PushMyCode-HQ)
+
+</div>
