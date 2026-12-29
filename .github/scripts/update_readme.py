@@ -12,12 +12,12 @@ def read(p):
     except (OSError,UnicodeError): return ""
 def files(d): return sorted(p for p in d.iterdir() if p.is_file() and p.suffix.lower() in EXT)
 def difficulty(readme, folder):
-    m=re.search(r"\bDifficulty\\s*[:|]\\s*(Easy|Medium|Hard)\\b|<h3[^>]*>\\s*(Easy|Medium|Hard)\\s*</h3>",readme,re.I)
+    m=re.search(r"\bDifficulty\s*[:|]\s*(Easy|Medium|Hard)\b|<h3[^>]*>\s*(Easy|Medium|Hard)\s*</h3>",readme,re.I)
     if m: return next(x for x in m.groups() if x).title()
     for part in reversed(folder.parts[:-1]):
         if part.lower() in DIFF: return DIFF[part.lower()]
     return "Unspecified"
-def title(name): return re.sub(r"[-_]+"," ",re.sub(r"^\\d+[-_]*","",name)).strip().title() or name
+def title(name): return re.sub(r"[-_]+"," ",re.sub(r"^\d+[-_]*","",name)).strip().title() or name
 problems=[]
 for root in sorted(p for p in ROOT.iterdir() if p.is_dir() and p.name.lower() in PLATFORMS):
     for folder in sorted(p for p in root.rglob("*") if p.is_dir()):
@@ -39,5 +39,5 @@ for plat in sorted(set(p["platform"] for p in problems)):
         lines.append(f"| [{p['title']}]({p['folder']}/README.md) | {p['difficulty']} | {langs} |")
     lines.append("")
 lines += ["---","",f"*Last updated automatically on {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}.*",""]
-(ROOT/"README.md").write_text("\\n".join(lines),encoding="utf-8")
+(ROOT/"README.md").write_text("\n".join(lines),encoding="utf-8")
 print(f"Indexed {len(problems)} problems across {len(pc)} platforms.")
