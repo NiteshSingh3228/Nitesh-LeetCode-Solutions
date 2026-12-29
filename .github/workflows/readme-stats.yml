@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: update-coding-solutions-readme
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   update-readme:
