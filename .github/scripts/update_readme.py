@@ -45,21 +45,9 @@ def get_difficulty(readme, folder):
     return "Unspecified"
 
 
-def get_title(folder_name, readme):
-    match = re.search(
-        r"<h2[^>]*>\s*(?:<a[^>]*>)?\s*(.*?)\s*(?:</a>)?\s*</h2>",
-        readme, re.IGNORECASE | re.DOTALL,
-    )
-    if match:
-        value = re.sub(r"<[^>]+>", "", match.group(1))
-        value = re.sub(r"^\s*\d+\.\s*", "", value).strip()
-        if value:
-            return value
-    match = re.search(r"^#\s+(.+)$", readme, re.MULTILINE)
-    if match:
-        return match.group(1).strip()
-    fallback = re.sub(r"^\d+[-_]*", "", folder_name)
-    return re.sub(r"[-_]+", " ", fallback).strip().title() or folder_name
+def get_title(folder_name):
+    name = re.sub(r"^\d+[-_]*", "", folder_name)
+    return re.sub(r"[-_]+", " ", name).strip().title() or folder_name
 
 
 problems = []
@@ -71,12 +59,11 @@ for platform_root in sorted(
         files = source_files(folder)
         if not files:
             continue
-        readme = read_text(folder / "README.md")
         problems.append({
             "platform": PLATFORMS[platform_root.name.lower()],
             "folder": folder.relative_to(ROOT).as_posix(),
-            "title": get_title(folder.name, readme),
-            "difficulty": get_difficulty(readme, folder),
+            "title": get_title(folder.name),
+            "difficulty": get_difficulty(read_text(folder / "README.md"), folder),
             "files": files,
         })
 
